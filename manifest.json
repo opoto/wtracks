@@ -1,6 +1,5 @@
 {
-  "manifest_version": 2,
-  "version": "2026.4.3",
+  "id": "./",
   "short_name": "WTracks",
   "name": "WTracks - online track editor for outdoor activities",
   "icons": [
@@ -18,9 +17,15 @@
       "src": "img/wtracks-icon-4x.png",
       "type": "image/png",
       "sizes": "192x192"
+    },
+    {
+      "src": "img/wtracks-icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
     }
   ],
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "lang": "en-US",
   "shortcuts" : [
@@ -47,22 +52,23 @@
       "launch_type": "single-client"
     }
   ],
-   "share_target": {
-    "action": "/",
-    "method": "GET",
+  "share_target": {
+    "action": "./",
+    "method": "POST",
+    "enctype": "multipart/form-data",
     "params": {
       "url": "url",
       "files": [
         {
-          "name": "GPX files",
+          "name": "files",
           "accept": ["application/gpx+xml", ".gpx"]
         },
         {
-          "name": "Google Earth KML files",
+          "name": "files",
           "accept": ["application/vnd.google-earth.kml+xml", ".kml"]
         },
         {
-          "name": "GeoJSON files",
+          "name": "files",
           "accept": ["application/geo+json", ".geojson"]
         }
       ]
