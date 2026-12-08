@@ -385,9 +385,6 @@ a.button {
 	100%{	background-color: #f4f3b5;	}
 }
 
-.leaflet-bar {
-  font-size: 16pt;
-}
 .leaflet-container a {
   text-decoration: none;
 }
@@ -451,11 +448,8 @@ a.button {
 .leaflet-default-icon-path {
 	background-image: url(../img/marker-icon.png);
 }
-.leaflet-bar,.leaflet-control-geosearch {
+.leaflet-bar {
   font-size: inherit;
-}
-.leaflet-control-geosearch input {
-  font-size: 14px;
 }
 .material-icons {
   vertical-align: middle;
@@ -1119,4 +1113,12 @@ button:active,
 /** hide routing and file controls **/
 .leaflet-control-container .leaflet-routing-container-hide, .leaflet-control-filelayer {
     display: none;
+}
+
+.geosearch button {
+  margin: unset;
+  width: unset;
+}
+.geosearch input:focus, .geosearch input:active {
+  box-shadow: none;
 }

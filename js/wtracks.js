@@ -3231,18 +3231,32 @@ $(function () {
   }
 
   // ---------------------------------------------------------------------------
-
-  new L.Control.GeoSearch({
-    provider: new L.GeoSearch.Provider.OpenStreetMap(),
-    position: 'topleft',
-    searchLabel: "Enter place name (f)",
-    showMarker: false,
-    showPopup: true,
-    //customIcon: false,
-    customIcon: L.divIcon({ html: '<span class="material-icons notranslate">search</span>' }),
-    retainZoomLevel: true,
-    draggable: false
-  }).addTo(map);
+  // Search control
+  const searchControl = new GeoSearch.GeoSearchControl({
+    provider: new GeoSearch.OpenStreetMapProvider(),
+    style: 'button',
+    flyTo: { duration: 1.5 },
+    searchLabel: "Enter location or address (f)",
+    notFoundMessage: 'Sorry, that address could not be found.',
+    // showMarker: false,
+    searchIcon: '<span class="material-icons notranslate">search</span>',
+    autoComplete: false, // forbidden on Nominatim, see https://operations.osmfoundation.org/policies/nominatim/
+    // minQueryLength: 5,
+    // showPopup: true,
+    autoClose: true,
+    // retainZoomLevel: true,
+    zoomToBounds: true,
+    fitBoundsOptions: { maxZoom: 18, padding: [50, 50] },
+    // keepResult: false,
+  });
+  map.addControl(searchControl);
+  map.on('geosearch/showlocation', ({ location, marker, provider }) => {
+    if (marker) {
+      marker.on('click', function () {
+        marker.remove();
+      });
+    }
+  });
 
   L.MyLocationControl = L.Control.extend({
 
@@ -3427,7 +3441,7 @@ $(function () {
         $("#" + EDIT_MARKER_ID).trigger("click");
         break;
       case "f": // find address
-        $(".glass")[0].click();
+        $(".leaflet-geosearch-icon")[0].click();
         return false;
       case "l": // my location
         showLocation = LOC_ONCE;
