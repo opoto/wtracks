@@ -295,6 +295,14 @@ export function wtEvent(name, category/*, action, label, value*/) {
   goatCounter.event(name, category);
 }
 
+let eventsOnce = [];
+export function wtEventOnce(name, category) {
+  if (!eventsOnce.includes(name + "-" + category)) {
+    eventsOnce.push(name + "-" + category);
+    goatCounter.event(name, category);
+  }
+}
+
 /* ---------------------- EMAIL ------------------------- */
 /*
  * Open a new mail in default mail client with recipient and subject.

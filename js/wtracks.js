@@ -139,7 +139,6 @@ $(function () {
   let smoothLevel = WU.getNumVal("wt.smoothLevel", config.smoothLevel);
 
   let fwdGuide = WU.getBoolVal("wt.fwdGuide", config.display.fwdGuide, true);
-  let fwdGuideGa = true; // collect stats on this user preference
   let extMarkers = WU.getBoolVal("wt.extMarkers", config.display.extMarkers);
   let autoGrayBaseLayer = WU.getBoolVal("wt.autoGrayBaseLayer", config.display.autoGrayBaseLayer);
   let noMixOverlays = WU.getBoolVal("wt.noMixOverlays", false);
@@ -285,7 +284,7 @@ $(function () {
   function changeApikeyNomore(v) {
     apikeyNoMore = v;
     WC.saveValOpt("wt.apikeyNoMore", apikeyNoMore);
-    WU.wtEvent('setting', 'keysNomore', undefined, apikeyNoMore ? 1 : 0);
+    WU.wtEvent('setting', 'keysNomore-' + (apikeyNoMore ? "on" : "off"));
   }
 
   function openApiKeyInfo(force) {
@@ -1154,7 +1153,7 @@ $(function () {
       key = OFF_KEY + key;
     }
     const gav = useDefault ? -1 : key ? 1 : 0;
-    WU.wtEvent('setting', 'keys', name, gav);
+    WU.wtEvent('setting', 'keys-' + name + '-' + gav);
     //console.debug(name + "= " + key);
     WC.saveValOpt("wt." + name, key);
     return key;
@@ -1218,7 +1217,7 @@ $(function () {
   }
 
   $("#keys-reset").on("click", function () {
-    WU.wtEvent('setting', 'keys', 'reset');
+    WU.wtEvent('setting', 'keys-reset');
     WU.objectForEach(apikeys, function name(kname) {
       resetApiKey(kname);
     });
@@ -2173,10 +2172,7 @@ $(function () {
           track.enableEdit();
           track.editor.continueForward();
           setInactiveSegmentClickable(false);
-          if (fwdGuideGa) {
-            WU.wtEvent('setting', 'fwdGuide', undefined, fwdGuide ? 1 : 0);
-            fwdGuideGa = false;
-          }
+          WU.wtEventOnce('setting', 'fwdGuide-' + (fwdGuide ? "on" : "off"));
         } catch (err) {
           onerror("Cannot edit", {
             "err": err.toString(),
@@ -2783,13 +2779,13 @@ $(function () {
   map.on("baselayerchange", function (e) {
     baseLayer = e.name;
     if (layerInit) {
+      layerInit = false;
       // deffer to make sure GA is initialized
       setTimeout(function () {
         WU.wtEvent('map/init', baseLayer);
       }, 2000);
-      layerInit = false;
     } else {
-      WU.wtEvent('map/change', baseLayer);
+      WU.wtEventOnce('map/change', baseLayer);
     }
     WC.saveValOpt("wt.baseLayer", baseLayer);
     if (mapsCloseOnClick) {
@@ -4379,7 +4375,8 @@ $(function () {
       // setting changed
       lengthUnit = $("input[name=unitopt]:checked").val();
       WC.saveValOpt("wt.lengthUnit", lengthUnit);
-      WU.wtEvent('setting', 'lengthUnit', undefined, parseFloat(lengthUnit));
+      WU.wtEvent('setting', 'lengthUnit-'
+        + (lengthUnit === LENGTH_UNIT_METRIC ? "metric" : "imperial") );
       showStats();
     } else {
       // init
@@ -4992,7 +4989,9 @@ $(function () {
     menu(event.currentTarget.id.replace("tab", ""), event);
   });
   $(".donatebtn").on("click", function (event) {
-    WU.wtEvent('menu', 'donate', event.target.id);
+    const id = event.target.id ? event.target.id : event.currentTarget.id;
+    const pos = id.indexOf("-") >= 0 ? id.indexOf("-") : 0;
+    WU.wtEvent('menu', 'donate' + id.slice(pos));
   });
 
   if (WU.getValStorage()) {

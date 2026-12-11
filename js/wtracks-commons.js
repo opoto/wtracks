@@ -88,7 +88,7 @@ export function isStateSaved() {
 
 export function setSaveState(saveCfg) {
   if (isStateSaved() != saveCfg) {
-    WU.wtEvent('setting', saveCfg ? 'save-on' : 'save-off');
+    WU.wtEvent('setting', "save-" + (saveCfg ? "on" : "off"));
     WU.storeVal("wt.saveState", saveCfg ? "true" : "false");
   }
 }
