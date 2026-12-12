@@ -651,8 +651,10 @@ $(function () {
   }
 });
 
-$(window).on("unload", function () {
-  $("#mymaps-list").sortable('destroy');
+$(window).on("visibilitychange", function () {
+  if (document.visibilityState === "hidden") {
+    $("#mymaps-list").sortable('destroy');
+  }
 });
 
 // Initialize the module
