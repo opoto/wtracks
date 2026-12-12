@@ -196,7 +196,10 @@ $(function () {
 
   // load Google Maps API
   let gk = getApiKey(apikeys.ggkey, config.google.mapsapikey());
-  $.getScript("https://maps.googleapis.com/maps/api/js" + (gk ? "?key=" + gk : ""));
+  window.initMapsApi = function () {
+    console.debug("Google Maps API loaded");
+  }
+  $.getScript("https://maps.googleapis.com/maps/api/js" + (gk ? "?key=" + gk : "") + "&loading=async&callback=initMapsApi");
 
   // load Dropbox API
   $("#dropboxjs").attr("data-app-key", config.dropbox.key());
@@ -2592,7 +2595,7 @@ $(function () {
         WC.saveValOpt(name, value);
       }
     });
-    $(window).off("unload");
+    $(window).off("visibilitychange");
     WU.wtEvent('setting', 'import');
     location.reload();
   }
@@ -5191,8 +5194,10 @@ $(function () {
     });
   }
 
-  $(window).on("unload", function () {
-    saveState();
+  $(window).on("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      saveState();
+    }
   });
 
 });
