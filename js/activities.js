@@ -431,7 +431,7 @@ function displaySpeedProfile(sp) {
 
   if (!speedProfileGraph) {
     speedProfileGraph = window.Simple2D.create(".graph", {
-      interactive: false,
+      interactive: true,
       xStep: 10,
       yStep: 0.5,
       xLabel: "Slope (%)",

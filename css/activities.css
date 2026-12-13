@@ -149,19 +149,19 @@ table.form tr td:first-child {
 
 .graphdiv{
   position: fixed;
-  width: 400px;
-  height: 320px;
+  width: fit-content;
+  height: fit-content;
   right: 2px;
   top: 2px;
-  padding: 20px 0px 0 20px;
+  padding: 10px;
   background: white;
   border-radius: 10px;
   border: solid 1px black;
   box-shadow: -5px 5px 5px 0px rgba(187,187,187,1);
 }
 .graph {
-  width: 360px;
-  height: 280px;
+  width: 400px;
+  height: 320px;
 }
 
 .help-b {
@@ -232,13 +232,12 @@ table.form tr td:first-child {
   }
   .graphdiv {
     position: relative;
-    width: 350px;
-    height: 290px;
-    padding: 0;
+    margin-left: 5px;
+    padding: 5px;
   }
   .graph {
-    width: 320px;
-    height: 270px;
+    width: 330px;
+    height: 265px;
   }
   .text {
     max-width: 100%;
