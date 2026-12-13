@@ -406,6 +406,13 @@ function displaySelectedActivity() {
 let importfnname;
 let inputdata;
 let refspeeds;
+let speedProfileGraph;
+
+window.addEventListener("resize", function () {
+  if (speedProfileGraph) {
+    speedProfileGraph.resize();
+  }
+});
 
 function displaySpeedProfile(sp) {
 
@@ -422,21 +429,22 @@ function displaySpeedProfile(sp) {
     speedline.push([slope, polystats.getSpeed(slope, sp)]);
   }
 
-  // Plot graph
-  let data = [];
-  if (refspeeds) {
-    data.push({
-      data: refspeeds,
-      lines: { show: false },
-      points: { show: true }
+  if (!speedProfileGraph) {
+    speedProfileGraph = window.Simple2D.create(".graph", {
+      interactive: false,
+      xStep: 10,
+      yStep: 0.5,
+      xLabel: "Slope (%)",
+      yLabel: "Speed (m/s)"
     });
+  } else {
+    speedProfileGraph.clear();
   }
-  data.push({
-    data: speedline,
-    points: { show: false }
-  });
-  $.plot($('.graph'), data);
 
+  if (refspeeds) {
+    speedProfileGraph.plotPoints(refspeeds, { mode: "scatter" });
+  }
+  speedProfileGraph.plotPoints(speedline, { mode: "line" }).fit();
 }
 
 function computeSpeedProfile() {

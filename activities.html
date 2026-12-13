@@ -13,7 +13,7 @@
 
   <title>Speed profile editor</title>
   <script defer src= "js/jquery.min.js"></script>
-  <script defer src= "js/jquery.flot.min.js"></script>
+  <script defer src= "js/simple2d.min.js"></script>
   <script defer src= "js/regression.js"></script>
 
   <script defer src= "js/leaflet.js"></script>
@@ -118,7 +118,10 @@
       </div>
 
       <div class="graphdiv">
-        <div class="graph"></div>
+        <canvas class="graph" role="img"
+          aria-label="Speed profile graph showing speed in meters per second by slope in percent.">
+          Speed profile graph showing speed in meters per second by slope in percent.
+        </canvas>
       </div>
 
       <h2>Compute speed profile:</h2>
